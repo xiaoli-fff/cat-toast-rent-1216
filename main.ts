@@ -1,17 +1,18 @@
-// One 3 A.M. text from a cat who has promoted itself to counter owner and collects rent in toast.
+// A cat files its 3 A.M. notice: the counter has a new owner, rent is toast.
 import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { resolve } from "node:path";
 
-const lines: string[] = [
-  "you said no cats on the counter. i've promoted myself. the counter is mine; your toast is rent, due now.",
-];
+const notice =
+  "you said no cats on the counter. i've promoted myself. the counter is mine; your toast is rent, due now.";
 
-function buildEntry(parts: string[]): string {
-  return parts.join("\n");
+function publishNotice(text: string): string {
+  const targetDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+  mkdirSync(targetDir, { recursive: true });
+  const targetFile = resolve(targetDir, "entry.txt");
+  writeFileSync(targetFile, text + "\n", "utf8");
+  return targetFile;
 }
 
-const entry = buildEntry(lines);
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), entry + "\n", "utf8");
-console.log(entry);
+const writtenTo = publishNotice(notice);
+console.log(notice);
+console.error(`entry written to ${writtenTo}`);
